@@ -24,7 +24,7 @@ const titulo = document.querySelector("#titulo-p4");
 const btnTitulo = document.querySelector("#btn-p4");
 
 btnTitulo.addEventListener("click", () => {
-  titulo.textContent = "Título alterado!";
+  titulo.textContent = "BOA NOITEE!";
 });
 
 // 5
@@ -50,6 +50,11 @@ const btnIdade = document.querySelector("#btn-p7");
 const resultadoIdade = document.querySelector("#resultado-p7");
 
 btnIdade.addEventListener("click", () => {
+  if (inputIdade.value === "" || Number(inputIdade.value) < 0) {
+    resultadoIdade.textContent = "Digite uma idade válida";
+    return;
+  }
+
   const valorIdade = Number(inputIdade.value);
 
   if (valorIdade >= 18) {
@@ -75,7 +80,7 @@ const btnAddTarefa = document.querySelector("#btn-p9");
 const listaTarefas = document.querySelector("#lista-p9");
 
 btnAddTarefa.addEventListener("click", () => {
-  const textoTarefa = inputTarefa.value;
+  const textoTarefa = inputTarefa.value.trim();
 
   if (textoTarefa !== "") {
     const item = document.createElement("li");
